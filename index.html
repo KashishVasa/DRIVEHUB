@@ -1,0 +1,751 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DRIVEHUB | Intelligence in Motion</title>
+
+    <meta name="description"
+        content="DRIVEHUB - Virtual EV Embedded Control and Monitoring System">
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23081020'/%3E%3Cpath d='M36 5L14 36H30L25 59L51 25H35Z' fill='%2300e5ff'/%3E%3C/svg%3E">
+</head>
+
+<body>
+
+    <div class="ambient-glow"></div>
+
+    <div class="app-layout">
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar">
+
+            <div class="brand">
+
+                <div class="brand-logo">
+                    <svg viewBox="0 0 64 64">
+                        <path d="M8 12H30C61 12 61 52 30 52H8L17 38H30C43 38 43 26 30 26H1Z"
+                            fill="currentColor"/>
+                        <path d="M32 4L19 32H31L23 60L48 26H35L45 4Z"
+                            fill="#ffffff"/>
+                    </svg>
+                </div>
+
+                <div class="brand-text">
+                    <h1>DRIVEHUB</h1>
+                    <span>INTELLIGENCE IN MOTION</span>
+                </div>
+
+            </div>
+
+            <div class="sidebar-label">WORKSPACE</div>
+
+            <nav class="navigation">
+
+                <a href="#overview" class="nav-link active">
+                    <span class="nav-icon">◈</span>
+                    Overview
+                </a>
+
+                <a href="#powertrain" class="nav-link">
+                    <span class="nav-icon">⚡</span>
+                    Powertrain
+                </a>
+
+                <a href="#battery-section" class="nav-link">
+                    <span class="nav-icon">▣</span>
+                    Battery Management
+                </a>
+
+                <a href="#safety-section" class="nav-link">
+                    <span class="nav-icon">◇</span>
+                    Safety & Diagnostics
+                </a>
+
+                <a href="#analytics" class="nav-link">
+                    <span class="nav-icon">⌁</span>
+                    Analytics
+                </a>
+
+                <a href="#controls" class="nav-link">
+                    <span class="nav-icon">☷</span>
+                    Vehicle Controls
+                </a>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <div class="controller-card">
+                    <div class="status-dot"></div>
+
+                    <div>
+                        <strong>Simulation Engine</strong>
+                        <p>Browser Mode</p>
+                    </div>
+                </div>
+
+                <div class="version">DRIVEHUB v1.0</div>
+
+                <div class="developer">
+                    Developed by Kashish Vasa
+                </div>
+
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+
+        <main class="main-content">
+
+            <!-- HEADER -->
+
+            <header class="topbar">
+
+                <div>
+                    <p class="eyebrow">VIRTUAL EV CONTROL SYSTEM</p>
+                    <h2>Vehicle Command Center</h2>
+                    <p class="subtitle">
+                        Monitor. Control. Diagnose.
+                    </p>
+                </div>
+
+                <div class="header-right">
+
+                    <div class="simulation-badge">
+                        <span class="status-dot"></span>
+                        SIMULATION ONLINE
+                    </div>
+
+                    <div id="clock" class="clock">
+                        --:--:--
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- OVERVIEW -->
+
+            <section id="overview">
+
+                <div class="section-heading">
+                    <h3>Vehicle Overview</h3>
+                    <span>REAL-TIME SIMULATION</span>
+                </div>
+
+                <div class="overview-grid">
+
+                    <!-- SPEEDOMETER -->
+
+                    <article class="panel speed-panel">
+
+                        <div class="panel-heading">
+                            <h4>Digital Speedometer</h4>
+                            <span id="modeBadge" class="mode-badge">
+                                ECO
+                            </span>
+                        </div>
+
+                        <div class="speedometer">
+
+                            <svg class="gauge"
+                                viewBox="0 0 320 250">
+
+                                <defs>
+
+                                    <linearGradient id="gaugeGradient">
+                                        <stop offset="0%"
+                                            stop-color="#2563eb"/>
+                                        <stop offset="100%"
+                                            stop-color="#00e5ff"/>
+                                    </linearGradient>
+
+                                </defs>
+
+                                <path
+                                    class="gauge-track"
+                                    d="M65 195 A110 110 0 1 1 255 195"
+                                    pathLength="180"/>
+
+                                <path
+                                    id="speedArc"
+                                    class="gauge-progress"
+                                    d="M65 195 A110 110 0 1 1 255 195"
+                                    pathLength="180"
+                                    stroke-dasharray="0 180"/>
+
+                                <g id="gaugeTicks"></g>
+
+                            </svg>
+
+                            <div class="speed-reading">
+
+                                <span id="speedValue">000</span>
+                                <span class="speed-unit">km/h</span>
+
+                                <span id="driveMode">
+                                    ECO MODE
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                        <div class="speed-details">
+
+                            <div>
+                                <span>Target Speed</span>
+                                <strong id="targetSpeed">
+                                    0 km/h
+                                </strong>
+                            </div>
+
+                            <div>
+                                <span>Speed Limit</span>
+                                <strong id="speedLimit">
+                                    80 km/h
+                                </strong>
+                            </div>
+
+                            <div>
+                                <span>Motor PWM</span>
+                                <strong id="pwmValue">
+                                    0 / 255
+                                </strong>
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- VEHICLE VISUALIZATION -->
+
+                    <article class="panel vehicle-panel"
+                        id="powertrain">
+
+                        <div class="panel-heading">
+                            <h4>Electric Powertrain</h4>
+                            <span class="small-label">
+                                VIRTUAL VEHICLE
+                            </span>
+                        </div>
+
+                        <div class="vehicle-visual">
+
+                            <svg viewBox="0 0 500 250"
+                                class="vehicle-svg">
+
+                                <defs>
+
+                                    <linearGradient id="carGradient"
+                                        x1="0" y1="0"
+                                        x2="0" y2="1">
+
+                                        <stop offset="0%"
+                                            stop-color="#21496b"/>
+
+                                        <stop offset="100%"
+                                            stop-color="#071321"/>
+
+                                    </linearGradient>
+
+                                </defs>
+
+                                <ellipse cx="250" cy="205"
+                                    rx="215" ry="25"
+                                    fill="#00d9ff"
+                                    opacity="0.08"/>
+
+                                <path
+                                    d="M40 170 L55 130 L115 115
+                                    L180 55 Q190 45 220 45
+                                    H300 Q325 45 350 75
+                                    L390 115 L445 135
+                                    L465 175 L450 190 H50Z"
+                                    fill="url(#carGradient)"
+                                    stroke="#00d9ff"
+                                    stroke-width="2"/>
+
+                                <path
+                                    d="M145 112 L190 60
+                                    H240 V112Z"
+                                    fill="#07111f"
+                                    stroke="#38bdf8"/>
+
+                                <path
+                                    d="M255 60 H300
+                                    L365 112 H255Z"
+                                    fill="#07111f"
+                                    stroke="#38bdf8"/>
+
+                                <rect x="170" y="140"
+                                    width="160" height="28"
+                                    rx="5"
+                                    fill="#06111f"
+                                    stroke="#00e5ff"/>
+
+                                <rect id="carBattery"
+                                    x="174" y="144"
+                                    width="152" height="20"
+                                    rx="3"
+                                    fill="#00e5ff"
+                                    opacity="0.7"/>
+
+                                <circle cx="115" cy="190"
+                                    r="37"
+                                    fill="#07101d"
+                                    stroke="#64748b"
+                                    stroke-width="4"/>
+
+                                <circle cx="115" cy="190"
+                                    r="19"
+                                    fill="#26394c"
+                                    stroke="#00d9ff"/>
+
+                                <circle cx="390" cy="190"
+                                    r="37"
+                                    fill="#07101d"
+                                    stroke="#64748b"
+                                    stroke-width="4"/>
+
+                                <circle cx="390" cy="190"
+                                    r="19"
+                                    fill="#26394c"
+                                    stroke="#00d9ff"/>
+
+                                <path d="M55 145L90 137"
+                                    stroke="#ffffff"
+                                    stroke-width="5"
+                                    stroke-linecap="round"/>
+
+                                <path d="M425 139L448 148"
+                                    stroke="#ff4567"
+                                    stroke-width="5"
+                                    stroke-linecap="round"/>
+
+                            </svg>
+
+                        </div>
+
+                        <div class="vehicle-status">
+
+                            <div>
+                                <span class="indicator green"
+                                    id="controllerIndicator"></span>
+                                Controller
+                            </div>
+
+                            <div>
+                                <span class="indicator green"
+                                    id="batteryIndicator"></span>
+                                Battery
+                            </div>
+
+                            <div>
+                                <span class="indicator green"
+                                    id="thermalIndicator"></span>
+                                Thermal
+                            </div>
+
+                            <div>
+                                <span class="indicator green"
+                                    id="motorIndicator"></span>
+                                Motor
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+
+            <!-- TELEMETRY CARDS -->
+
+            <section class="telemetry-grid"
+                id="battery-section">
+
+                <article class="panel metric-card">
+
+                    <div class="metric-label">
+                        <span class="metric-icon">▣</span>
+                        BATTERY CHARGE
+                    </div>
+
+                    <div class="metric-value">
+                        <span id="batteryValue">100</span>%
+                    </div>
+
+                    <div class="progress-track">
+                        <div id="batteryBar"
+                            class="progress-fill">
+                        </div>
+                    </div>
+
+                    <p id="batteryStatus">HEALTHY</p>
+
+                </article>
+
+
+                <article class="panel metric-card">
+
+                    <div class="metric-label">
+                        <span class="metric-icon">⌖</span>
+                        ESTIMATED RANGE
+                    </div>
+
+                    <div class="metric-value">
+                        <span id="rangeValue">200</span>
+                        <small>km</small>
+                    </div>
+
+                    <p>Virtual range estimation</p>
+
+                </article>
+
+
+                <article class="panel metric-card">
+
+                    <div class="metric-label">
+                        <span class="metric-icon">♨</span>
+                        MOTOR TEMPERATURE
+                    </div>
+
+                    <div class="metric-value">
+                        <span id="temperatureValue">20</span>°C
+                    </div>
+
+                    <div class="progress-track">
+                        <div id="temperatureBar"
+                            class="temperature-fill">
+                        </div>
+                    </div>
+
+                    <p id="temperatureStatus">NORMAL</p>
+
+                </article>
+
+
+                <article class="panel metric-card">
+
+                    <div class="metric-label">
+                        <span class="metric-icon">◇</span>
+                        SAFETY STATE
+                    </div>
+
+                    <div id="safetyState"
+                        class="metric-value safety-value">
+                        NORMAL
+                    </div>
+
+                    <p>
+                        Fault Code:
+                        <strong id="faultCode">B000</strong>
+                    </p>
+
+                </article>
+
+            </section>
+
+
+            <!-- VEHICLE CONTROLS -->
+
+            <section id="controls">
+
+                <div class="section-heading">
+                    <h3>Vehicle Controls</h3>
+                    <span>INTERACTIVE INPUTS</span>
+                </div>
+
+                <div class="control-grid">
+
+                    <article class="panel control-panel">
+
+                        <h4>Driving Mode</h4>
+
+                        <div class="mode-buttons">
+
+                            <button class="mode-button active"
+                                data-mode="ECO">
+
+                                <strong>ECO</strong>
+                                <small>80 km/h</small>
+
+                            </button>
+
+                            <button class="mode-button"
+                                data-mode="NORMAL">
+
+                                <strong>NORMAL</strong>
+                                <small>120 km/h</small>
+
+                            </button>
+
+                            <button class="mode-button"
+                                data-mode="SPORT">
+
+                                <strong>SPORT</strong>
+                                <small>180 km/h</small>
+
+                            </button>
+
+                        </div>
+
+                        <div class="slider-control">
+
+                            <div class="slider-label">
+                                <label for="throttleInput">
+                                    Accelerator
+                                </label>
+
+                                <span id="throttleOutput">
+                                    0%
+                                </span>
+                            </div>
+
+                            <input type="range"
+                                id="throttleInput"
+                                min="0"
+                                max="100"
+                                value="0">
+
+                        </div>
+
+                        <div class="slider-control">
+
+                            <div class="slider-label">
+                                <label for="batteryInput">
+                                    Battery Charge
+                                </label>
+
+                                <span id="batteryOutput">
+                                    100%
+                                </span>
+                            </div>
+
+                            <input type="range"
+                                id="batteryInput"
+                                min="0"
+                                max="100"
+                                value="100">
+
+                        </div>
+
+                        <div class="slider-control">
+
+                            <div class="slider-label">
+                                <label for="temperatureInput">
+                                    Motor Temperature
+                                </label>
+
+                                <span id="temperatureOutput">
+                                    20°C
+                                </span>
+                            </div>
+
+                            <input type="range"
+                                id="temperatureInput"
+                                min="20"
+                                max="120"
+                                value="20">
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- SAFETY CONTROLS -->
+
+                    <article class="panel safety-panel"
+                        id="safety-section">
+
+                        <h4>Safety Controller</h4>
+
+                        <div id="safetyDisplay"
+                            class="safety-display">
+
+                            <div class="shield-icon">◇</div>
+
+                            <h3 id="safetyTitle">
+                                SYSTEM NORMAL
+                            </h3>
+
+                            <p id="faultMessage">
+                                No active faults
+                            </p>
+
+                        </div>
+
+                        <button id="emergencyStop"
+                            class="emergency-button">
+
+                            ⚠ EMERGENCY STOP
+
+                        </button>
+
+                        <button id="resetButton"
+                            class="reset-button">
+
+                            RESET SAFETY CONTROLLER
+
+                        </button>
+
+                        <p id="resetMessage"
+                            class="reset-message"
+                            aria-live="polite">
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+
+            <!-- ANALYTICS -->
+
+            <section id="analytics">
+
+                <div class="section-heading">
+                    <h3>Live Telemetry Analytics</h3>
+                    <span>SIMULATION DATA</span>
+                </div>
+
+                <div class="analytics-grid">
+
+                    <article class="panel chart-panel">
+
+                        <div class="panel-heading">
+                            <h4>Vehicle Speed</h4>
+                            <span>km/h</span>
+                        </div>
+
+                        <canvas id="speedChart"
+                            width="600"
+                            height="220">
+                        </canvas>
+
+                    </article>
+
+                    <article class="panel chart-panel">
+
+                        <div class="panel-heading">
+                            <h4>Motor Temperature</h4>
+                            <span>°C</span>
+                        </div>
+
+                        <canvas id="temperatureChart"
+                            width="600"
+                            height="220">
+                        </canvas>
+
+                    </article>
+
+                    <article class="panel chart-panel">
+
+                        <div class="panel-heading">
+                            <h4>Battery Charge</h4>
+                            <span>%</span>
+                        </div>
+
+                        <canvas id="batteryChart"
+                            width="600"
+                            height="220">
+                        </canvas>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+
+            <!-- EVENT HISTORY -->
+
+            <section id="events">
+
+                <div class="section-heading">
+                    <h3>Diagnostic Event History</h3>
+
+                    <button id="clearLogs"
+                        class="small-button">
+                        Clear Logs
+                    </button>
+                </div>
+
+                <article class="panel event-panel">
+
+                    <div class="table-wrapper">
+
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>TIME</th>
+                                    <th>EVENT</th>
+                                    <th>FAULT CODE</th>
+                                    <th>SEVERITY</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="eventLog">
+
+                                <tr>
+                                    <td>--:--:--</td>
+                                    <td>Simulation initialized</td>
+                                    <td>B000</td>
+                                    <td>INFO</td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </article>
+
+            </section>
+
+
+            <!-- FOOTER -->
+
+            <footer class="footer">
+
+                <div>
+                    <strong>DRIVEHUB</strong>
+                    <span> — Intelligence in Motion</span>
+                </div>
+
+                <p>
+                    Virtual EV Embedded Control System
+                    | Kashish Vasa
+                </p>
+
+                <p class="disclaimer">
+                    Educational simulation. Not connected
+                    to a physical vehicle.
+                </p>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

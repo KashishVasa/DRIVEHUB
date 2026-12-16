@@ -1,0 +1,195 @@
+
+{
+  "version": 1,
+  "author": "Kashish Vasa",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "speed",
+      "top": -100,
+      "left": -210,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "battery",
+      "top": 10,
+      "left": -210,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "temp",
+      "top": 120,
+      "left": -210,
+      "attrs": {}
+    },
+    {
+      "type": "board-ssd1306",
+      "id": "oled",
+      "top": -140,
+      "left": 200,
+      "attrs": {
+        "i2cAddress": "0x3c"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "green",
+      "top": 10,
+      "left": 220,
+      "attrs": {
+        "color": "green"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "yellow",
+      "top": 10,
+      "left": 290,
+      "attrs": {
+        "color": "yellow"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "red",
+      "top": 10,
+      "left": 360,
+      "attrs": {
+        "color": "red"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 90,
+      "left": 220,
+      "rotate": 90,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": 90,
+      "left": 290,
+      "rotate": 90,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r3",
+      "top": 90,
+      "left": 360,
+      "rotate": 90,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "buzzer",
+      "top": 190,
+      "left": 300,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "mode",
+      "top": 290,
+      "left": -150,
+      "attrs": {
+        "color": "blue",
+        "label": "MODE"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "stop",
+      "top": 290,
+      "left": 80,
+      "attrs": {
+        "color": "red",
+        "label": "STOP"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "motor",
+      "top": 190,
+      "left": 420,
+      "attrs": {
+        "color": "blue"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r4",
+      "top": 250,
+      "left": 420,
+      "rotate": 90,
+      "attrs": {
+        "value": "220"
+      }
+    }
+  ],
+  "connections": [
+    ["esp:TX", "$serialMonitor:RX", "", []],
+    ["esp:RX", "$serialMonitor:TX", "", []],
+
+    ["speed:VCC", "esp:3V3", "red", []],
+    ["speed:GND", "esp:GND.1", "black", []],
+    ["speed:SIG", "esp:34", "green", []],
+
+    ["battery:VCC", "esp:3V3", "red", []],
+    ["battery:GND", "esp:GND.1", "black", []],
+    ["battery:SIG", "esp:35", "green", []],
+
+    ["temp:VCC", "esp:3V3", "red", []],
+    ["temp:GND", "esp:GND.1", "black", []],
+    ["temp:SIG", "esp:32", "green", []],
+
+    ["oled:VCC", "esp:3V3", "red", []],
+    ["oled:GND", "esp:GND.2", "black", []],
+    ["oled:SDA", "esp:21", "blue", []],
+    ["oled:SCL", "esp:22", "yellow", []],
+
+    ["esp:25", "r1:1", "green", []],
+    ["r1:2", "green:A", "green", []],
+    ["green:C", "esp:GND.2", "black", []],
+
+    ["esp:26", "r2:1", "yellow", []],
+    ["r2:2", "yellow:A", "yellow", []],
+    ["yellow:C", "esp:GND.2", "black", []],
+
+    ["esp:27", "r3:1", "red", []],
+    ["r3:2", "red:A", "red", []],
+    ["red:C", "esp:GND.2", "black", []],
+
+    ["buzzer:2", "esp:23", "purple", []],
+    ["buzzer:1", "esp:GND.2", "black", []],
+
+    ["mode:1.l", "esp:18", "blue", []],
+    ["mode:2.l", "esp:GND.1", "black", []],
+
+    ["stop:1.l", "esp:19", "red", []],
+    ["stop:2.l", "esp:GND.1", "black", []],
+
+    ["esp:33", "r4:1", "blue", []],
+    ["r4:2", "motor:A", "blue", []],
+    ["motor:C", "esp:GND.2", "black", []]
+  ],
+  "dependencies": {}
+}
